@@ -16,6 +16,8 @@
     .camera-wrap{position:relative;overflow:hidden;border-radius:16px;background:#02070d;aspect-ratio:16/9}.camera-wrap video,.camera-wrap canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.camera-wrap canvas{opacity:.28}.wave-zone{position:absolute;left:8%;top:12%;width:42%;height:76%;border:3px dashed var(--yellow);border-radius:20px;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.12)}.wave-label{position:absolute;left:10%;top:15%;background:var(--yellow);color:#241b00;padding:5px 9px;border-radius:9px;font-weight:900;font-size:12px}
     .meter{height:13px;background:#06111e;border-radius:999px;overflow:hidden;margin-top:10px}.meter>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow),var(--red));transition:width .12s}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hint{font-size:13px;color:var(--muted);margin:10px 0 0}.race{margin-top:16px}.track{position:relative;height:330px;border-radius:16px;overflow:hidden;background:repeating-linear-gradient(90deg,#2c3440 0,#2c3440 48px,#303946 48px,#303946 96px)}.track:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0,transparent 63px,rgba(255,255,255,.45) 64px,rgba(255,255,255,.45) 67px)}.start-line,.finish-line{position:absolute;top:0;bottom:0;width:12px;background:repeating-linear-gradient(0deg,#fff 0 12px,#111 12px 24px)}.start-line{left:7%}.finish-line{right:4%}.racer{position:absolute;left:7%;height:54px;display:flex;align-items:center;gap:8px;transition:left .2s linear;white-space:nowrap;filter:drop-shadow(0 5px 4px rgba(0,0,0,.5))}.racer .car{font-size:36px}.racer .name{font-size:12px;background:rgba(4,12,22,.86);padding:4px 7px;border-radius:8px}.racer.me .name{outline:2px solid var(--cyan)}
     h2{margin:0 0 12px}.leader-row{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}.leader-row:last-child{border:0}.leader-row .pct{color:var(--cyan);font-weight:900}.players{display:flex;flex-wrap:wrap;gap:7px}.pill{padding:7px 10px;background:#0a1828;border:1px solid var(--line);border-radius:999px;font-size:12px}.winner{display:none;margin-bottom:12px;padding:12px;border-radius:14px;background:linear-gradient(90deg,#ffd166,#ff9f1c);color:#241600;text-align:center;font-size:20px;font-weight:950}.winner.show{display:block}.room-code{color:var(--yellow);font-weight:950;letter-spacing:.1em}.hidden{display:none!important}.countdown{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(72px,16vw,160px);font-weight:1000;color:white;text-shadow:0 8px 30px #000;z-index:5;pointer-events:none}
+
+    .qr-join{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#081525}.qr-join h3{margin:0 0 6px}.qr-join p{margin:5px 0 10px;color:var(--muted);font-size:13px}.qr-row{display:flex;align-items:center;gap:14px}.qr-row img{width:132px;height:132px;background:white;padding:8px;border-radius:12px}.qr-url{font-size:12px;word-break:break-all;color:var(--cyan)}
     @media(max-width:850px){.grid{grid-template-columns:1fr}.side{order:-1}.track{height:300px}.fields{grid-template-columns:1fr}.vehicles{grid-template-columns:repeat(5,1fr)}.vehicle{font-size:25px;padding:9px 3px}.app{padding:10px}}
   </style>
 </head>
@@ -50,7 +52,7 @@
             <div class="meter"><div id="waveMeter"></div></div>
             <div class="controls">
               <button id="cameraBtn">Start camera</button>
-              <button id="startBtn" class="secondary">Start race</button>
+              <button id="startBtn" class="secondary" disabled>Start race</button>
               <button id="resetBtn" class="secondary">Reset room</button>
               <button id="leaveBtn" class="danger">Leave</button>
             </div>
@@ -62,7 +64,12 @@
         </div>
         <aside class="card side">
           <h2>Room <span id="roomLabel" class="room-code"></span></h2>
-          <h3>Players</h3><div id="players" class="players"></div>
+          <div class="qr-join">
+            <h3>📱 Invite players</h3>
+            <p>Scan this QR code on another phone to open Wave Racing, then enter the room code shown above.</p>
+            <div class="qr-row"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAADJklEQVR4nO2cQW6rQAyGPz9GynKQcoAeBW5W9UjvBnCUHKASs4w0yG/hGUqyehUqpIlZ0DThEx7FGtu/TUT59jH++T4DDjnkkEMOOeTQc0JSjgBjC5DC7ale0B9inkP7Q52qqk4g79Ms5hbjW0akBelpVFVVb6H9zHNoPyiUv6mF7i9AOivECYGQAVASCDR5d/McOh4a27JRqOpVdIgZ6X/kTg49JBTu/lfSmRId0lnpLmJ7xOY7OfS7oKiqg726CqOctKQQUVV6QFXzPbSfeQ7tDY0iUlwgnVTeJ6CboNQazFZqHGWeQ3tHjZWUPb5dpb6XLWDozQW7mufQQZD0gO0H3SWgH20tQQEYJdg2cpB5Du0IYULDELOJEhBVLWB0mu30JUWUix98TQ5tgcrXbTkDWPZgWWQ3FV1KBxqtH7hHPDlUvmTbBWJGB0B1Km6xVipZHOTB1+TQFqh6xARAoyV0LIdFjWntIO4RLwBJH1Xt2/9osYCx8o2xbZRRAtIfYp5D+2uWYzvBKABxLhXpKCZhmlsILEXog6/Joe2QyZW2KVRJapVtEq+iA42pl79kTQ5tzCwzWO44NapDrImmTo29Mn/pPI94dmjRI4oLFD1i6WGUzLKpJah7xLNDJY8wServSYUkNYVgDmq5BbOsC5AHX5NDW6BFoWq0NECjLmVGYx/Y9uB6xGtAtdZ4yyhJ7ATMgW5Yxqfip0D8FK81XgiaxVIISybSyaoO6ZnF9KvucvI5yxeAVn0NkyaHKmWvQ0ctRzxqPD90m0fkZSq70drugtrp8lrjFaDay4pqU3Uli1z5xnLl8p57xPNDJVNQtYG6MnGZRGrDQ5XuEm6h/cxzaPdaow5HNVnhKkBASU0G5gDpXJ/c2Nk8h46CVhEiBb7SCukBCxhju0zf/Y41ObS11ihqlMlUy1TE1NSaM3pf4zWhJAI0Kn3MRboaYgaTLA43z6Efhu6f6YL4GSCFTG1pBLpp3n4nh34HVD0iKtjDfOmkdDoL3QDSXcLy0J9rlq8A3c/W1vHb2viybDNmn7N8Feimy/2fh/8ymUMOOeSQQw45BPAPl4RJwTZrlNQAAAAASUVORK5CYII=" alt="QR code to join Wave Racing"><div><b>Scan to join</b><div class="qr-url">https://creative-hub-creates.github.io/wavetorace/</div></div></div>
+          </div>
+          <h3>Players <span id="playerCount">0/5</span></h3><div id="players" class="players"></div><p id="startRequirement" class="hint">Waiting for at least 2 players to join…</p>
           <h3>Live leaderboard</h3><div id="leaderboard"></div>
         </aside>
       </div>
@@ -71,6 +78,8 @@
 <script>
 /* Paste the /exec URL from your deployed Google Apps Script here. Leave blank for local single-player demo. */
 const BACKEND_URL = "";
+const MIN_PLAYERS = 2;
+const MAX_PLAYERS = 5;
 const VEHICLES = [
   {id:"racer", icon:"🏎️", label:"Racer"}, {id:"car", icon:"🚗", label:"Car"},
   {id:"taxi", icon:"🚕", label:"Taxi"}, {id:"suv", icon:"🚙", label:"SUV"},
@@ -127,6 +136,9 @@ function detectMotion(){
   requestAnimationFrame(detectMotion);
 }
 async function beginRace(){
+  const active=(state.players||[]).filter(p=>Date.now()-(p.updatedAt||Date.now())<30000);
+  if(active.length<MIN_PLAYERS){ alert(`At least ${MIN_PLAYERS} players are required to start the race.`); return; }
+  if(active.length>MAX_PLAYERS){ alert(`This room supports a maximum of ${MAX_PLAYERS} players.`); return; }
   if(!state.stream){ await startCamera(); if(!state.stream)return; }
   try{ await api('reset',{room:state.room,requesterId:state.playerId,soft:true}); }catch(e){}
   state.progress=0; state.finished=false; state.speed=0;
@@ -142,7 +154,11 @@ function startPolling(){ clearInterval(state.poll); state.poll=setInterval(async
 function render(){
   const players=(state.players||[]).filter(p=>Date.now()-(p.updatedAt||Date.now())<30000); if(!players.some(p=>p.id===state.playerId))players.push(selfPlayer());
   players.sort((a,b)=>(b.progress||0)-(a.progress||0));
-  $('#players').innerHTML=players.map(p=>`<span class="pill">${escapeHtml(p.name)} ${iconFor(p.vehicle)}</span>`).join('');
+  $('#playerCount').textContent=`${players.length}/${MAX_PLAYERS}`;
+  $('#players').innerHTML=players.map((p,i)=>`<span class="pill">${i+1}. ${escapeHtml(p.name)} ${iconFor(p.vehicle)}${p.id===state.playerId?' (You)':''}</span>`).join('');
+  const canStart=players.length>=MIN_PLAYERS && players.length<=MAX_PLAYERS;
+  $('#startBtn').disabled=!canStart || state.racing;
+  $('#startRequirement').textContent=players.length<MIN_PLAYERS ? `Waiting for ${MIN_PLAYERS-players.length} more player${MIN_PLAYERS-players.length===1?'':'s'}…` : players.length>MAX_PLAYERS ? `Room is over capacity. Maximum ${MAX_PLAYERS} players.` : `${players.length} players ready. Race can start.`;
   $('#leaderboard').innerHTML=players.map((p,i)=>`<div class="leader-row"><b>${i+1}</b><span>${escapeHtml(p.name)}</span><span class="pct">${Math.round(p.progress||0)}%</span></div>`).join('');
   const track=$('#track'); track.querySelectorAll('.racer').forEach(x=>x.remove());
   players.slice(0,5).forEach((p,i)=>{ const el=document.createElement('div'); el.className='racer '+(p.id===state.playerId?'me':''); el.style.top=(18+i*61)+'px'; el.style.left=`calc(7% + ${(Math.min(100,p.progress||0)/100)*84}%)`; el.innerHTML=`<span class="car">${iconFor(p.vehicle)}</span><span class="name">${escapeHtml(p.name)}</span>`; track.appendChild(el); });

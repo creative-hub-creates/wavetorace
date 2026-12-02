@@ -32,3 +32,14 @@ Every player must open the hosted game, enter a name, and use the same room code
 - Apps Script quotas and Sheet write latency may cause visible delay. For smoother production play, use Firebase Realtime Database or Supabase Realtime.
 - Anyone with the deployed web-app URL can call the API. Do not store confidential data. For public deployment, add authentication and server-side race validation.
 - iPhone/iPad camera access requires HTTPS and a user tap on **Start camera**.
+
+
+## Built-in multiplayer QR code
+The game now shows a QR code in the race lobby/sidebar. It opens https://creative-hub-creates.github.io/wavetorace/ on another device. Players scan it, then enter the room code displayed by the host. The QR image is embedded directly inside index.html, so no separate image file is required on GitHub Pages.
+
+
+## Player lobby rules
+- The lobby displays every active player name and selected vehicle.
+- Rooms accept a maximum of 5 active players.
+- The Start Race button is enabled only when at least 2 active players are present.
+- Google Apps Script also rejects a sixth active player, so the limit is enforced at the backend as well as in the interface.

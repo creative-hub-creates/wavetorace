@@ -6,6 +6,7 @@
 */
 const SHEET_NAME = 'Players';
 const PLAYER_TTL_MS = 30000;
+const MAX_PLAYERS = 5;
 
 function setup() {
   const ss = SpreadsheetApp.create('Wave Racing Database');
@@ -48,6 +49,9 @@ function db_() {
 
 function join_(b) {
   validatePlayer_(b);
+  const existing = getRoom_(b.room);
+  const alreadyJoined = existing.some(p => String(p.id) === String(b.id));
+  if (!alreadyJoined && existing.length >= MAX_PLAYERS) throw new Error('Room is full. Maximum 5 players.');
   const sheet = db_(), row = findRow_(sheet,b.room,b.id), now=Date.now();
   const values=[b.room,b.id,clean_(b.name,18),clean_(b.vehicle,10),0,0,false,now,now];
   if(row) sheet.getRange(row,1,1,9).setValues([values]); else sheet.appendRow(values);
